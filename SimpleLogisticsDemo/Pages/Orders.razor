@@ -1,0 +1,73 @@
+@page "/orders"
+@using SimpleLogisticsDemo.Services
+@using SimpleLogisticsDemo.Contracts.Orders
+
+<h3>Orders Dashboard</h3>
+
+<div class="mb-3 p-3 border rounded bg-light">
+    <h5>Neuen Auftrag anlegen</h5>
+    <div class="row g-2 align-items-end">
+        <div class="col-sm-5">
+            <label class="form-label">Beschreibung</label>
+            <input class="form-control" @bind-value="createDescription" @bind-value:event="oninput" />
+        </div>
+        <div class="col-sm-5">
+            <label class="form-label">Fahrername</label>
+            <input class="form-control" @bind-value="createDriverName" @bind-value:event="oninput" />
+        </div>
+        <div class="col-sm-2">
+            <button class="btn btn-primary w-100" @onclick="CreateOrder" disabled="@isBusy">Anlegen</button>
+        </div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+        <div class="mt-2 alert @(isError ? "alert-danger" : "alert-success")">@message</div>
+    }
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Beschreibung</th>
+            <th>Fahrer</th>
+            <th>Status</th>
+            <th>Aktionen</th>
+        </tr>
+        </thead>
+        <tbody>
+        @if (orders is null)
+        {
+            <tr><td colspan="5">Wird geladen...</td></tr>
+        }
+        else if (orders.Count == 0)
+        {
+            <tr><td colspan="5">Keine Aufträge vorhanden.</td></tr>
+        }
+        else
+        {
+            @foreach (var o in orders)
+            {
+                <tr>
+                    <td style="font-family: monospace">@o.Id</td>
+                    <td>@o.Description</td>
+                    <td>@o.DriverName</td>
+                    <td>
+                        <span class="badge bg-secondary">@o.Status</span>
+                    </td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary" title="Assign" @onclick="async () => await ChangeStatus(o.Id, OrderStatusDto.Assigned)" disabled="@isBusy">Assign</button>
+                            <button class="btn btn-outline-info" title="In Transit" @onclick="async () => await ChangeStatus(o.Id, OrderStatusDto.InTransit)" disabled="@isBusy">In Transit</button>
+                            <button class="btn btn-outline-success" title="Delivered" @onclick="async () => await ChangeStatus(o.Id, OrderStatusDto.Delivered)" disabled="@isBusy">Delivered</button>
+                            <button class="btn btn-outline-danger" title="Cancel" @onclick="async () => await ChangeStatus(o.Id, OrderStatusDto.Cancelled)" disabled="@isBusy">Cancel</button>
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+    <button class="btn btn-outline-primary" @onclick="Load">Aktualisieren</button>
+</div>

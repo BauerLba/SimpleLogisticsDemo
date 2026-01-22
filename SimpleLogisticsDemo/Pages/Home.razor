@@ -1,0 +1,44 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<div class="container py-5">
+    <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-6">
+            <h1 class="display-5 fw-bold mb-3">@Title</h1>
+            <p class="lead text-muted">@Subtitle</p>
+            <div class="mt-4 d-flex gap-2">
+                <a href="orders" class="btn btn-primary btn-lg">
+                    Zu den Aufträgen
+                </a>
+                <a href="@ApiSwaggerUrl" target="_blank" class="btn btn-outline-secondary btn-lg">
+                    API erkunden (Swagger)
+                </a>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6 text-center">
+            <img src="LKWProjekt.jpg" alt="Illustration Logistik / LKW" class="img-fluid rounded shadow-lg" style="max-height: 420px; object-fit: cover;"/>
+        </div>
+    </div>
+
+    <hr class="my-5"/>
+
+    <div class="row g-4">
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Saubere Architektur</h5>
+                    <p class="card-text text-muted">Domain, Application, Infrastructure, API und Blazor-Frontend – strikt getrennt und über Dependency Injection verbunden.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Orders Dashboard</h5>
+                    <p class="card-text text-muted">Aufträge erstellen, ansehen und Status ändern – alles auf einer Seite. </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
